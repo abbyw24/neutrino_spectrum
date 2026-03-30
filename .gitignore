@@ -1,2 +1,4 @@
 images/
 notebooks/.ipynb_checkpoints/
+code/__pycache__/
+code/*.pyc

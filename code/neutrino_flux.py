@@ -48,7 +48,7 @@ def observed_diff_num_flux_source_redshifts(lnE_s_bins, diff_num_luminosity, sou
 
     # what are the bin shifts associated with each source?
     binshifts = np.array([
-        np.log10(1 + z) for z in source_redshifts
+        np.log(1 + z) for z in source_redshifts
     ])
 
     # construct the observed grid based on these bin shifts
@@ -129,7 +129,7 @@ def observed_diff_num_flux(lnE_s_bin_edges, diff_num_luminosity, zbin_edges, sou
 
     # what are the bin shifts associated with each redshift?
     zbinshifts = np.array([
-        np.log10(1 + z) for z in zbins
+        np.log(1 + z) for z in zbins
     ])
 
     # construct the observed energy grid based on these bin shifts
@@ -140,7 +140,7 @@ def observed_diff_num_flux(lnE_s_bin_edges, diff_num_luminosity, zbin_edges, sou
 
     # what are the bin shifts associated with each source?
     binshifts = np.array([
-        np.log10(1 + z) for z in zbin_edges
+        np.log(1 + z) for z in zbin_edges
     ])
 
     obs_diff_num_flux_per_z = np.zeros((len(zbins), len(lnE_obs_bins)))

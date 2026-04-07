@@ -20,7 +20,7 @@ def power_law_logbins(x, power, amplitude=1.):
     """
     return amplitude * np.exp(power * x)
 
-def power_law_cutoff_logbins(x, power, cutoff, amplitude=1.):
+def power_law_cutoff_lnbins(x, power, cutoff, amplitude=1.):
     """
     Returns a power law with a cutoff given x values in (natural) log space, the power, the
     location of the cutoff, and optional amplitude at the cutoff (default is 1.)
@@ -31,7 +31,7 @@ def power_law_cutoff_logbins(x, power, cutoff, amplitude=1.):
     P_cutoff[mask] = P_powerlaw[mask]
     return P_cutoff
 
-def broken_power_law_logbins(x, xbreak, power1, power2, amplitude=1.):
+def broken_power_law_lnbins(x, xbreak, power1, power2, amplitude=1.):
 
     # get an empty array, and mask before and after the break
     P = np.empty_like(x)
@@ -42,6 +42,28 @@ def broken_power_law_logbins(x, xbreak, power1, power2, amplitude=1.):
     P[~mask] = amplitude * np.exp(power2 * (x[~mask] - xbreak))
 
     return P
+
+
+"""
+LINEAR REGRESSION
+"""
+# copied from Hogg projects
+def lstsq(Y, A, Cinv):
+    """
+    Return the least-squares solution to a linear matrix equation,
+    given data Y, design matrix A, and inverse covariance Cinv.
+    BUG:
+    - This should catch warnings and errors in the `res` object.
+    Theta = [ A.T @ C^{-1} @ A ]^{-1} @ [ A.T @ C^{-1} @ Y ]
+    """
+    if len(Cinv.shape)==1:
+        a = A.T @ (Cinv[:,None] * A)
+        b = A.T @ (Cinv * Y)
+    else:
+        a = A.T @ Cinv @ A
+        b = A.T @ Cinv @ Y
+    res = np.linalg.lstsq(a, b, rcond=None)
+    return res[0], a
 
 
 """
@@ -57,6 +79,7 @@ def dVcdOmegadz(z):
     d_H = const.c / cosmo.H(0)  # Hubble distance
     d_C = cosmo.comoving_distance(z)  # in a flat Universe, the angular diameter distance is the comoving distance divided by (1 + z)
     return (d_H * d_C**2 / E(z)).to(u.Mpc**3)
+
 
 """
 MISC
